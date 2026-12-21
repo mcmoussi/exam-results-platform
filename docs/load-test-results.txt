@@ -1,0 +1,44 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=22.88ms
+    ✓ 'p(99)<1000' p(99)=44.17ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 75708   228.832378/s
+    checks_succeeded...: 100.00% 75708 out of 75708
+    checks_failed......: 0.00%   0 out of 75708
+
+    ✓ HTTP status is 200
+    ✓ Correct candidate returned
+    ✓ Score is valid
+    ✓ Exam status is valid
+
+    HTTP
+    http_req_duration..............: avg=19.56ms min=14.94ms med=18.51ms max=288.91ms p(90)=20.97ms p(95)=22.88ms p(99)=44.17ms
+      { expected_response:true }...: avg=19.56ms min=14.94ms med=18.51ms max=288.91ms p(90)=20.97ms p(95)=22.88ms p(99)=44.17ms
+    http_req_failed................: 0.00%  0 out of 18927
+    http_reqs......................: 18927  57.208094/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.02s   min=1.01s   med=1.01s   max=1.29s    p(90)=1.02s   p(95)=1.02s   p(99)=1.05s  
+    iterations.....................: 18927  57.208094/s
+    vus............................: 1      min=1          max=100
+    vus_max........................: 100    min=100        max=100
+
+    NETWORK
+    data_received..................: 5.0 MB 15 kB/s
+    data_sent......................: 886 kB 2.7 kB/s
+
+
+

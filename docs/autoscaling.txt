@@ -1,0 +1,168 @@
+2026-12-21T13:14:27Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  1           Healthy   100
+2026-12-21T13:14:44Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  1           Healthy   100
+2026-12-21T13:15:01Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  1           Healthy   100
+2026-12-21T13:15:18Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  1           Healthy   100
+2026-12-21T13:15:35Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  1           Healthy   100
+2026-12-21T13:15:52Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  2           Healthy   100
+2026-12-21T13:16:09Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:16:25Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:16:42Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:16:59Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:17:16Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:17:33Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:17:51Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:18:08Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:18:24Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:18:42Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:18:58Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:19:16Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:19:33Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:19:50Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:20:07Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:20:24Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:20:41Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:20:57Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:21:14Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:21:31Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:21:49Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:22:05Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:22:22Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:22:39Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:22:56Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:23:13Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:23:29Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:23:46Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:24:03Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:24:20Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:24:37Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:24:54Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:25:11Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:25:28Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  3           Healthy   100
+2026-12-21T13:25:45Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  1           Healthy   100
+2026-12-21T13:27:02Z
+Revision                  Replicas    Health    Traffic
+------------------------  ----------  --------  ---------
+ca-exam-results--0000002  1           Healthy   100
