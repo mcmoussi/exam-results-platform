@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.results import RESULTS
+from app.telemetry import configure_telemetry
 
 VERSION = os.getenv("APP_VERSION", "dev")
 ENVIRONMENT = os.getenv("APP_ENV", "local")
@@ -108,3 +109,6 @@ async def get_result(
         "candidate_id": candidate_id,
         **result,
     }
+
+
+configure_telemetry(app)

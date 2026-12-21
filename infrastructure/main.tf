@@ -58,6 +58,12 @@ resource "azurerm_container_app" "main" {
     value = var.dockerhub_pull_token
   }
 
+  # Application Insights connection string
+  secret {
+    name  = "appinsights-connection-string"
+    value = azurerm_application_insights.main.connection_string
+  }
+
   registry {
     server               = "docker.io"
     username             = var.dockerhub_username
@@ -102,6 +108,16 @@ resource "azurerm_container_app" "main" {
       }
 
       # Startup health check
+      env {
+        name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+        secret_name = "appinsights-connection-string"
+      }
+
+      env {
+        name  = "OTEL_SERVICE_NAME"
+        value = "exam-results"
+      }
+
       startup_probe {
         transport               = "HTTP"
         port                    = local.port
