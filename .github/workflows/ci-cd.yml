@@ -178,3 +178,373 @@ jobs:
           echo "Image: $IMAGE" >> "$GITHUB_STEP_SUMMARY"
           echo "Container runtime tests passed." >> "$GITHUB_STEP_SUMMARY"
           echo "Trivy security gate passed." >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy to Azure
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    timeout-minutes: 25
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_USE_AZUREAD: "true"
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      TF_IN_AUTOMATION: "true"
+      TF_VAR_container_image: ${{ vars.DOCKERHUB_USERNAME }}/${{ vars.DOCKER_IMAGE_NAME }}:${{ github.sha }}
+      TF_VAR_dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
+      TF_VAR_dockerhub_pull_token: ${{ secrets.DOCKERHUB_PULL_TOKEN }}
+      TF_VAR_resource_group_name: ${{ vars.AZURE_RESOURCE_GROUP }}
+
+    outputs:
+      app_url: ${{ steps.outputs.outputs.app_url }}
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+
+      - name: Authenticate to Azure using OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Initialize Terraform remote backend
+        run: |
+          terraform -chdir=infrastructure init \
+            -input=false \
+            -lockfile=readonly
+
+      - name: Generate Terraform plan
+        run: |
+          terraform -chdir=infrastructure plan \
+            -input=false \
+            -lock-timeout=5m \
+            -out=tfplan
+
+      - name: Prevent destructive infrastructure changes
+        run: |
+          set -euo pipefail
+
+          if ! terraform -chdir=infrastructure show -json tfplan \
+            | jq -e '[
+                .resource_changes[]?
+                | select(.change.actions | index("delete"))
+              ] | length == 0' > /dev/null
+          then
+            echo "::error::Destructive changes detected or plan analysis failed."
+            exit 1
+          fi
+
+          echo "No resource deletion or replacement detected."
+
+      - name: Apply validated Terraform plan
+        run: |
+          terraform -chdir=infrastructure apply \
+            -input=false \
+            -lock-timeout=5m \
+            tfplan
+
+      - name: Export application URL
+        id: outputs
+        run: |
+          APP_URL=$(terraform -chdir=infrastructure output -raw app_url)
+          test -n "$APP_URL"
+          echo "app_url=$APP_URL" >> "$GITHUB_OUTPUT"
+          echo "Application URL: $APP_URL"
+
+      - name: Cleanup Terraform plan
+        if: always()
+        run: rm -f infrastructure/tfplan
+
+  smoke-tests:
+    name: Smoke Tests
+    runs-on: ubuntu-latest
+    needs: deploy
+    timeout-minutes: 10
+
+    permissions: {}
+
+    env:
+      APP_URL: ${{ needs.deploy.outputs.app_url }}
+
+    steps:
+      - name: Check application readiness
+        run: |
+          set -euo pipefail
+
+          curl --fail --silent --show-error \
+            --retry 15 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            --connect-timeout 10 \
+            --max-time 60 \
+            --retry-max-time 240 \
+            "$APP_URL/health/ready" \
+            | jq -e '.status == "ready"'
+
+      - name: Check application liveness
+        run: |
+          set -euo pipefail
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/health/live" \
+            | jq -e '.status == "alive"'
+
+      - name: Check deployed application version
+        run: |
+          set -euo pipefail
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/version" \
+            | jq -e --arg sha "$GITHUB_SHA" \
+              '.version == $sha and .environment == "production"'
+
+      - name: Check frontend and static assets
+        run: |
+          set -euo pipefail
+
+          curl -fsS --max-time 45 "$APP_URL/" \
+            | grep "Exam Results"
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/static/style.css" -o /dev/null
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/static/app.js" -o /dev/null
+
+      - name: Check candidate results API
+        run: |
+          set -euo pipefail
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/api/results/100001" \
+            | jq -e '
+                .name == "Emma Martin"
+                and .score == 17.5
+                and .status == "Passed"
+              '
+
+      - name: Check application error handling
+        run: |
+          NOT_FOUND=$(curl -sS -o /dev/null \
+            --max-time 45 \
+            -w "%{http_code}" \
+            "$APP_URL/api/results/999999")
+
+          INVALID_ID=$(curl -sS -o /dev/null \
+            --max-time 45 \
+            -w "%{http_code}" \
+            "$APP_URL/api/results/abc")
+
+          test "$NOT_FOUND" = "404"
+          test "$INVALID_ID" = "422"
+
+      - name: Deployment summary
+        run: |
+          echo "## Deployment successful" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Application: $APP_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Image: $IMAGE" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Environment: production" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Smoke tests passed" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy to Azure
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    timeout-minutes: 25
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_USE_AZUREAD: "true"
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      TF_IN_AUTOMATION: "true"
+      TF_VAR_container_image: ${{ vars.DOCKERHUB_USERNAME }}/${{ vars.DOCKER_IMAGE_NAME }}:${{ github.sha }}
+      TF_VAR_dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
+      TF_VAR_dockerhub_pull_token: ${{ secrets.DOCKERHUB_PULL_TOKEN }}
+      TF_VAR_resource_group_name: ${{ vars.AZURE_RESOURCE_GROUP }}
+
+    outputs:
+      app_url: ${{ steps.outputs.outputs.app_url }}
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+
+      - name: Authenticate to Azure using OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Initialize Terraform remote backend
+        run: |
+          terraform -chdir=infrastructure init \
+            -input=false \
+            -lockfile=readonly
+
+      - name: Generate Terraform plan
+        run: |
+          terraform -chdir=infrastructure plan \
+            -input=false \
+            -lock-timeout=5m \
+            -out=tfplan
+
+      - name: Prevent destructive infrastructure changes
+        run: |
+          set -euo pipefail
+
+          if ! terraform -chdir=infrastructure show -json tfplan \
+            | jq -e '[
+                .resource_changes[]?
+                | select(.change.actions | index("delete"))
+              ] | length == 0' > /dev/null
+          then
+            echo "::error::Destructive changes detected or plan analysis failed."
+            exit 1
+          fi
+
+          echo "No resource deletion or replacement detected."
+
+      - name: Apply validated Terraform plan
+        run: |
+          terraform -chdir=infrastructure apply \
+            -input=false \
+            -lock-timeout=5m \
+            tfplan
+
+      - name: Export application URL
+        id: outputs
+        run: |
+          APP_URL=$(terraform -chdir=infrastructure output -raw app_url)
+          test -n "$APP_URL"
+          echo "app_url=$APP_URL" >> "$GITHUB_OUTPUT"
+          echo "Application URL: $APP_URL"
+
+      - name: Cleanup Terraform plan
+        if: always()
+        run: rm -f infrastructure/tfplan
+
+  smoke-tests:
+    name: Smoke Tests
+    runs-on: ubuntu-latest
+    needs: deploy
+    timeout-minutes: 10
+
+    permissions: {}
+
+    env:
+      APP_URL: ${{ needs.deploy.outputs.app_url }}
+
+    steps:
+      - name: Check application readiness
+        run: |
+          set -euo pipefail
+
+          curl --fail --silent --show-error \
+            --retry 15 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            --connect-timeout 10 \
+            --max-time 60 \
+            --retry-max-time 240 \
+            "$APP_URL/health/ready" \
+            | jq -e '.status == "ready"'
+
+      - name: Check application liveness
+        run: |
+          set -euo pipefail
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/health/live" \
+            | jq -e '.status == "alive"'
+
+      - name: Check deployed application version
+        run: |
+          set -euo pipefail
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/version" \
+            | jq -e --arg sha "$GITHUB_SHA" \
+              '.version == $sha and .environment == "production"'
+
+      - name: Check frontend and static assets
+        run: |
+          set -euo pipefail
+
+          curl -fsS --max-time 45 "$APP_URL/" \
+            | grep "Exam Results"
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/static/style.css" -o /dev/null
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/static/app.js" -o /dev/null
+
+      - name: Check candidate results API
+        run: |
+          set -euo pipefail
+
+          curl -fsS --max-time 45 \
+            "$APP_URL/api/results/100001" \
+            | jq -e '
+                .name == "Emma Martin"
+                and .score == 17.5
+                and .status == "Passed"
+              '
+
+      - name: Check application error handling
+        run: |
+          NOT_FOUND=$(curl -sS -o /dev/null \
+            --max-time 45 \
+            -w "%{http_code}" \
+            "$APP_URL/api/results/999999")
+
+          INVALID_ID=$(curl -sS -o /dev/null \
+            --max-time 45 \
+            -w "%{http_code}" \
+            "$APP_URL/api/results/abc")
+
+          test "$NOT_FOUND" = "404"
+          test "$INVALID_ID" = "422"
+
+      - name: Deployment summary
+        run: |
+          echo "## Deployment successful" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Application: $APP_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Image: $IMAGE" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Environment: production" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Smoke tests passed" >> "$GITHUB_STEP_SUMMARY"
