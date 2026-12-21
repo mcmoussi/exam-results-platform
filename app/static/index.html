@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Results | Student Portal</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:,">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">ER</div>
+    Exam Results
+  </div>
+  <div class="health">
+    <span id="dot"></span>
+    <span id="health">Checking service...</span>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">STUDENT PORTAL</div>
+    <h1>Discover your<br><span>exam results.</span></h1>
+    <p>Enter your six-digit candidate number to access your examination results.</p>
+  </section>
+
+  <section class="card">
+    <form id="search-form">
+      <label for="candidate">Candidate number</label>
+      <div class="search">
+        <input id="candidate"
+               type="text"
+               placeholder="e.g. 100001"
+               inputmode="numeric"
+               pattern="[0-9]{6}"
+               maxlength="6"
+               required>
+        <button id="submit" type="submit">View results →</button>
+      </div>
+    </form>
+
+    <div class="examples">
+      <span>Try a demo</span>
+      <button type="button" data-id="100001">100001</button>
+      <button type="button" data-id="100003">100003</button>
+      <button type="button" data-id="999999">999999</button>
+    </div>
+
+    <div id="error" role="alert" hidden></div>
+
+    <article id="result" aria-live="polite" hidden>
+      <div class="result-header">
+        <div>
+          <small>CANDIDATE</small>
+          <h2 id="name"></h2>
+          <p id="exam"></p>
+        </div>
+        <span id="status"></span>
+      </div>
+
+      <div class="score">
+        <strong id="score"></strong>
+        <span>/ 20</span>
+      </div>
+
+      <div class="progress">
+        <div id="bar"></div>
+      </div>
+
+      <div class="scale">
+        <span>0</span>
+        <span>10</span>
+        <span>20</span>
+      </div>
+    </article>
+  </section>
+
+  <p class="notice">
+    Demonstration platform · All candidate data is fictional.
+  </p>
+</main>
+
+<footer>
+  <span>Exam Results Platform</span>
+  <span id="version"></span>
+</footer>
+
+</body>
+</html>

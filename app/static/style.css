@@ -1,0 +1,306 @@
+:root {
+  --primary: #5046e5;
+  --text: #17213a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 20%, #e8eaff, transparent 55%),
+    #f8fafc;
+}
+
+header, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 7%;
+}
+
+header {
+  background: #ffffffdd;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand, .health {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.logo {
+  background: var(--primary);
+  color: white;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.health {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+#dot.online {
+  background: #16a34a;
+  box-shadow: 0 0 0 4px #dcfce7;
+}
+
+#dot.offline {
+  background: #dc2626;
+}
+
+main {
+  width: min(620px, 92%);
+  margin: 75px auto;
+  flex: 1;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 18px 0;
+}
+
+h1 span {
+  color: var(--primary);
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.card {
+  padding: 35px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 18px 55px #26326a12;
+}
+
+label {
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.search {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  font-size: 17px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+input:focus {
+  outline: 3px solid #e0e7ff;
+  border-color: var(--primary);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  transition: background .2s;
+}
+
+#submit {
+  background: var(--primary);
+  color: white;
+  padding: 16px 24px;
+  font-size: 15px;
+}
+
+#submit:hover {
+  background: #3730a3;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.examples button {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 6px 10px;
+}
+
+.examples button:hover {
+  background: #dbeafe;
+}
+
+#result {
+  border-top: 1px solid var(--border);
+  margin-top: 28px;
+  padding-top: 26px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+small {
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  font-size: 11px;
+}
+
+h2 {
+  margin: 6px 0;
+  font-size: 23px;
+}
+
+#exam {
+  margin: 0;
+  font-size: 14px;
+}
+
+#status {
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.passed {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.failed {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.score {
+  margin: 25px 0 12px;
+  color: var(--muted);
+}
+
+.score strong {
+  font-size: 42px;
+  color: var(--text);
+}
+
+.progress {
+  height: 10px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+#bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width .4s ease;
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#error {
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 15px;
+  margin-top: 22px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.notice {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 550px) {
+  .search {
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  main {
+    margin: 45px auto;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .health {
+    font-size: 11px;
+  }
+}
