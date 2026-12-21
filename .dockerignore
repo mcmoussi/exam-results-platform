@@ -12,3 +12,9 @@ load-tests
 docs
 tests
 README.md
+
+# Development and quality tools
+requirements-dev.*
+.coverage
+htmlcov/
+*.log
