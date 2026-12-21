@@ -31,3 +31,13 @@ crash.log
 # OS
 .DS_Store
 Thumbs.db
+
+# Terraform saved plans and local configuration
+tfplan
+*.tfplan.*
+.terraformrc
+terraform.rc
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
