@@ -200,6 +200,7 @@ jobs:
       TF_VAR_container_image: ${{ vars.DOCKERHUB_USERNAME }}/${{ vars.DOCKER_IMAGE_NAME }}:${{ github.sha }}
       TF_VAR_dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
       TF_VAR_dockerhub_pull_token: ${{ secrets.DOCKERHUB_PULL_TOKEN }}
+      TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
       TF_VAR_resource_group_name: ${{ vars.AZURE_RESOURCE_GROUP }}
 
     outputs:
