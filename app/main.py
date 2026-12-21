@@ -48,15 +48,19 @@ async def request_logging(request: Request, call_next):
         duration = (time.perf_counter() - start) * 1000
         route = request.scope.get("route")
 
-        logger.info(json.dumps({
-            "request_id": request_id,
-            "method": request.method,
-            "route": getattr(route, "path", "unmatched"),
-            "status_code": status_code,
-            "duration_ms": round(duration, 2),
-            "environment": ENVIRONMENT,
-            "version": VERSION,
-        }))
+        logger.info(
+            json.dumps(
+                {
+                    "request_id": request_id,
+                    "method": request.method,
+                    "route": getattr(route, "path", "unmatched"),
+                    "status_code": status_code,
+                    "duration_ms": round(duration, 2),
+                    "environment": ENVIRONMENT,
+                    "version": VERSION,
+                }
+            )
+        )
 
 
 @app.get("/", include_in_schema=False)
